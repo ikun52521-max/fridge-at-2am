@@ -24,6 +24,9 @@ def compose() -> str:
         raise ValueError(f"line is {len(line)} characters, over {CHAR_LIMIT}")
     if len(line.split()) >= WORD_LIMIT:
         raise ValueError(f"line is {len(line.split())} words, not under {WORD_LIMIT}")
+    for beat in ("snacks", "cat", "silence"):
+        if beat not in line:
+            raise ValueError(f"the excuse lost its {beat} beat")
     return line
 
 
